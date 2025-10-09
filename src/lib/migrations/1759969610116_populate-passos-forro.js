@@ -2,7 +2,6 @@ export const shorthands = undefined;
 
 export const up = (pgm) => {
   const passosForro = [
-    // Passos iniciando com perna direita
     { nome: 'Basicão Direita', perna_inicio: 'direita', total_pisadas: 3 },
     { nome: 'Balancinho Direita', perna_inicio: 'direita', total_pisadas: 5 },
     { nome: 'Caminhada Direita', perna_inicio: 'direita', total_pisadas: 7 },
@@ -19,7 +18,6 @@ export const up = (pgm) => {
     { nome: 'Meio Pé Direita', perna_inicio: 'direita', total_pisadas: 3 },
     { nome: 'Balanço Traseiro Direita', perna_inicio: 'direita', total_pisadas: 3 },
 
-    // Passos iniciando com perna esquerda
     { nome: 'Basicão Esquerda', perna_inicio: 'esquerda', total_pisadas: 3 },
     { nome: 'Balancinho Esquerda', perna_inicio: 'esquerda', total_pisadas: 5 },
     { nome: 'Caminhada Esquerda', perna_inicio: 'esquerda', total_pisadas: 7 },
@@ -36,14 +34,12 @@ export const up = (pgm) => {
     { nome: 'Meio Pé Esquerda', perna_inicio: 'esquerda', total_pisadas: 3 },
     { nome: 'Balanço Traseiro Esquerda', perna_inicio: 'esquerda', total_pisadas: 3 },
 
-    // Passos mais avançados iniciando com perna direita
     { nome: 'Giro Direita', perna_inicio: 'direita', total_pisadas: 7 },
     { nome: 'Volta Direita', perna_inicio: 'direita', total_pisadas: 11 },
     { nome: 'Balanço Duplo Direita', perna_inicio: 'direita', total_pisadas: 7 },
     { nome: 'Sequência Direita', perna_inicio: 'direita', total_pisadas: 15 },
     { nome: 'Combo Direita', perna_inicio: 'direita', total_pisadas: 19 },
 
-    // Passos mais avançados iniciando com perna esquerda
     { nome: 'Giro Esquerda', perna_inicio: 'esquerda', total_pisadas: 7 },
     { nome: 'Volta Esquerda', perna_inicio: 'esquerda', total_pisadas: 11 },
     { nome: 'Balanço Duplo Esquerda', perna_inicio: 'esquerda', total_pisadas: 7 },
@@ -51,7 +47,6 @@ export const up = (pgm) => {
     { nome: 'Combo Esquerda', perna_inicio: 'esquerda', total_pisadas: 19 },
   ];
 
-  // Inserir todos os passos
   for (const passo of passosForro) {
     pgm.sql(`
       INSERT INTO passos (nome, perna_inicio, total_pisadas)
@@ -61,6 +56,5 @@ export const up = (pgm) => {
 };
 
 export const down = (pgm) => {
-  // Remover todos os dados inseridos por esta migration
   pgm.sql("DELETE FROM passos WHERE nome LIKE '%Direita' OR nome LIKE '%Esquerda'");
 };
