@@ -130,7 +130,7 @@ export default function HomePage() {
             }}
           >
             <p style={{ margin: '0', fontWeight: 'bold', color: '#2d5a2d' }}>
-              [SUCCESS] {infoSequencia.mensagem}
+              {infoSequencia.mensagem}
             </p>
             <p style={{ margin: '5px 0 0 0', fontSize: '14px', color: '#4a7c4a' }}>
               Total de passos disponíveis: {infoSequencia.total}
