@@ -1,4 +1,3 @@
-// src/lib/wait-for-db.js
 import pg from 'pg';
 
 const { Client } = pg;
@@ -9,15 +8,15 @@ async function waitForDB(maxRetries = 20, delay = 1000) {
     const client = new Client({ connectionString });
     try {
       await client.connect();
-      console.log(`✅ Banco disponível (tentativa ${i})`);
+      console.log(`[SUCCESS] Banco disponível (tentativa ${i})`);
       await client.end();
       return true;
     } catch (_err) {
-      console.log(`⏳ Banco ainda não disponível (tentativa ${i})`);
+      console.log(`[INFO] Banco ainda não disponível (tentativa ${i})`);
       await new Promise((r) => setTimeout(r, delay));
     }
   }
-  throw new Error('❌ Banco não ficou pronto a tempo.');
+  throw new Error('[ERROR] Banco não ficou pronto a tempo.');
 }
 
 waitForDB()
