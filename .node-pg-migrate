@@ -1,0 +1,29 @@
+# Configuração do node-pg-migrate
+# Este arquivo define as configurações padrão para as migrations
+
+# Variável de ambiente para a conexão com o banco
+database-url-var=DATABASE_URL
+
+# Diretório onde estão as migrations
+migrations-dir=src/lib/migrations
+
+# Nome da tabela que controla as migrations (padrão: pgmigrations)
+migrations-table=pgmigrations
+
+# Schema onde as migrations serão executadas (padrão: public)
+schema=public
+
+# Número de migrations a serem executadas por vez (padrão: 0 = todas)
+count=0
+
+# Modo de execução (padrão: timestamp)
+timestamp=true
+
+# Log level (debug, info, warn, error)
+log-level=info
+
+# Verificar se o banco está disponível antes de executar
+check-order=true
+
+# Criar schema automaticamente se não existir
+create-schema=true
