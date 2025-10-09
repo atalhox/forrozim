@@ -57,10 +57,14 @@ export default function HomePage() {
         </h1>
 
         <div style={{ marginBottom: '20px', textAlign: 'center' }}>
-          <label style={{ display: 'block', marginBottom: '10px', fontWeight: 'bold' }}>
+          <label
+            htmlFor="tamanho-sequencia"
+            style={{ display: 'block', marginBottom: '10px', fontWeight: 'bold' }}
+          >
             Tamanho da sequência:
           </label>
           <input
+            id="tamanho-sequencia"
             type="number"
             value={tamanho}
             min={1}
@@ -149,7 +153,7 @@ export default function HomePage() {
             <div style={{ display: 'grid', gap: '10px' }}>
               {sequencia.map((passo, index) => (
                 <div
-                  key={passo.id}
+                  key={index}
                   style={{
                     display: 'flex',
                     justifyContent: 'space-between',
