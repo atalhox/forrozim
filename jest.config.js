@@ -1,8 +1,14 @@
 export default {
   testPathIgnorePatterns: ['/node_modules/', '/examples'],
-  testEnvironment: 'node',
+  testEnvironment: 'jsdom',
   collectCoverage: true,
   coverageDirectory: 'coverage',
-  transform: {},
+  transform: {
+    '^.+\\.(js|jsx)$': 'babel-jest',
+  },
   extensionsToTreatAsEsm: ['.jsx'],
+  setupFilesAfterEnv: ['<rootDir>/jest.setup.js'],
+  moduleNameMapper: {
+    '^@/(.*)$': '<rootDir>/src/$1',
+  },
 };
