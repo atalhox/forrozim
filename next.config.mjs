@@ -1,10 +1,8 @@
 import pkg from '@next/env';
 const { loadEnvConfig } = pkg;
 
-// Load environment variables
 loadEnvConfig(process.cwd());
 
-/** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
   compiler: {
