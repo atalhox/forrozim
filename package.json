@@ -5,9 +5,19 @@
   "main": "index.js",
   "type": "module",
   "scripts": {
-    "dev": "nodemon src/index.js",
+    "dev": "npm run services:up && node --env-file=.env.development src/lib/wait-for-db.js && npm run migrations:up && next dev",
+    "build": "next build",
+    "start": "next start",
+    "services:up": "docker compose -f src/lib/compose.yaml up -d",
+    "services:stop": "docker compose -f src/lib/compose.yaml stop",
+    "services:down": "docker compose -f src/lib/compose.yaml down",
+    "migrations:create": "node-pg-migrate -m src/lib/migrations create",
+    "migrations:up": "node-pg-migrate -m src/lib/migrations --envPath .env.development up",
+    "lint:prettier:check": "prettier --check .",
+    "lint:prettier:fix": "prettier --write .",
+    "lint:eslint:check": "next lint --dir .",
     "format": "prettier --write .",
-    "lint": "eslint . --ext .js",
+    "lint": "eslint . --ext .js,.jsx",
     "postinstall": "husky",
     "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js",
     "test:watch": "node --experimental-vm-modules node_modules/jest/bin/jest.js --watchAll"
@@ -29,6 +39,9 @@
     "@eslint/js": "^9.37.0",
     "@jest/globals": "^30.2.0",
     "eslint": "^9.37.0",
+    "eslint-config-next": "^15.5.4",
+    "eslint-plugin-react": "^7.37.5",
+    "eslint-plugin-react-hooks": "^7.0.0",
     "globals": "^16.4.0",
     "husky": "^9.1.7",
     "jest": "^30.2.0",
@@ -43,6 +56,12 @@
     ]
   },
   "dependencies": {
-    "dotenv": "^17.2.3"
+    "dotenv": "^17.2.3",
+    "dotenv-expand": "11.0.6",
+    "next": "^15.5.4",
+    "node-pg-migrate": "7.6.1",
+    "pg": "8.12.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
   }
 }
