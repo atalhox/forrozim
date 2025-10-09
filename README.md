@@ -8,30 +8,30 @@ O projeto permite criar sequências aleatórias de passos de forró, alternando 
 
 - [ForroZim - Gerador de Sequências de Passos de Forró](#forrozim---gerador-de-sequências-de-passos-de-forró)
   - [Índice](#índice)
-  - [🎯 Sobre o Projeto](#-sobre-o-projeto)
+  - [Sobre o Projeto](#sobre-o-projeto)
     - [Características Principais](#características-principais)
-  - [✨ Funcionalidades](#-funcionalidades)
-  - [🛠 Tecnologias Utilizadas](#-tecnologias-utilizadas)
+  - [Funcionalidades](#funcionalidades)
+  - [Tecnologias Utilizadas](#tecnologias-utilizadas)
     - [Frontend](#frontend)
     - [Backend](#backend)
     - [DevOps e Ferramentas](#devops-e-ferramentas)
-  - [📋 Pré-requisitos](#-pré-requisitos)
-  - [🚀 Instalação](#-instalação)
-  - [⚙️ Configuração](#️-configuração)
+  - [Pré-requisitos](#pré-requisitos)
+  - [Instalação](#instalação)
+  - [Configuração](#configuração)
     - [Banco de Dados](#banco-de-dados)
     - [Migrações](#migrações)
-  - [🎮 Como Usar](#-como-usar)
-  - [🔌 API](#-api)
+  - [Como Usar](#como-usar)
+  - [API](#api)
     - [Endpoint: `/api/v1/passos`](#endpoint-apiv1passos)
       - [GET - Listar Passos ou Gerar Sequência](#get---listar-passos-ou-gerar-sequência)
-  - [📁 Estrutura do Projeto](#-estrutura-do-projeto)
-  - [📜 Scripts Disponíveis](#-scripts-disponíveis)
-  - [🤝 Contribuição](#-contribuição)
+  - [Estrutura do Projeto](#estrutura-do-projeto)
+  - [Scripts Disponíveis](#scripts-disponíveis)
+  - [Contribuição](#contribuição)
     - [Padrões de Commit](#padrões-de-commit)
-  - [📄 Licença](#-licença)
-  - [👨‍💻 Autor](#-autor)
+  - [Licença](#licença)
+  - [Autor](#autor)
 
-## 🎯 Sobre o Projeto
+## Sobre o Projeto
 
 O ForroZim é uma aplicação web que ajuda dançarinos de forró a praticar e aprender novos passos.
 
@@ -44,16 +44,16 @@ O sistema gera sequências inteligentes de passos, garantindo uma alternância n
 - **Interface Intuitiva**: Interface limpa e responsiva para fácil uso
 - **Configurável**: Possibilidade de ajustar o tamanho da sequência (2-50 passos)
 
-## ✨ Funcionalidades
+## Funcionalidades
 
-- 🎵 Geração de sequências aleatórias de passos de forró
-- 🦵 Alternância inteligente entre perna direita e esquerda
-- 📊 Visualização clara dos passos com indicação da perna de início
-- ⚙️ Configuração personalizada do tamanho da sequência
-- 🔄 Sistema de repetição que evita passos duplicados na mesma sequência
-- 📱 Interface responsiva e moderna
+- Geração de sequências aleatórias de passos de forró
+- Alternância inteligente entre perna direita e esquerda
+- Visualização clara dos passos com indicação da perna de início
+- Configuração personalizada do tamanho da sequência
+- Sistema de repetição que evita passos duplicados na mesma sequência
+- Interface responsiva e moderna
 
-## 🛠 Tecnologias Utilizadas
+## Tecnologias Utilizadas
 
 ### Frontend
 
@@ -76,7 +76,7 @@ O sistema gera sequências inteligentes de passos, garantindo uma alternância n
 - **Husky** - Git hooks para qualidade de código
 - **Commitlint** - Padronização de commits
 
-## 📋 Pré-requisitos
+## Pré-requisitos
 
 Antes de começar, certifique-se de ter instalado:
 
@@ -84,7 +84,7 @@ Antes de começar, certifique-se de ter instalado:
 - **npm** ou **yarn**
 - **Docker** e **Docker Compose**
 
-## 🚀 Instalação
+## Instalação
 
 1. **Clone o repositório**
 
@@ -116,7 +116,7 @@ Antes de começar, certifique-se de ter instalado:
    DATABASE_URL=postgresql://seu_usuario:sua_senha@localhost:5432/seu_db
    ```
 
-## ⚙️ Configuração
+## Configuração
 
 ### Banco de Dados
 
@@ -129,7 +129,7 @@ O projeto inclui migrações automáticas que:
 - Criam a tabela `passos` com os campos necessários
 - Populam o banco com mais de 30 passos de forró diferentes
 
-## 🎮 Como Usar
+## Como Usar
 
 1. **Inicie o ambiente de desenvolvimento**
 
@@ -142,10 +142,10 @@ O projeto inclui migrações automáticas que:
 
 3. **Gere sua sequência**
    - Ajuste o tamanho da sequência (1-50 passos)
-   - Clique em "💃 Gerar Sequência de Forró"
+   - Clique em "Gerar Sequência de Forró"
    - Aproveite sua sequência personalizada!
 
-## 🔌 API
+## API
 
 ### Endpoint: `/api/v1/passos`
 
@@ -193,7 +193,7 @@ GET /api/v1/passos?tipo=todos
 }
 ```
 
-## 📁 Estrutura do Projeto
+## Estrutura do Projeto
 
 ```
 forrozim/
@@ -220,7 +220,7 @@ forrozim/
 └── README.md                    # Este arquivo
 ```
 
-## 📜 Scripts Disponíveis
+## Scripts Disponíveis
 
 ```bash
 # Desenvolvimento
@@ -251,7 +251,7 @@ npm run build                  # Build para produção
 npm run start                  # Inicia servidor de produção
 ```
 
-## 🤝 Contribuição
+## Contribuição
 
 Contribuições são sempre bem-vindas! Para contribuir:
 
@@ -275,12 +275,12 @@ test: adiciona ou modifica testes
 chore: tarefas de manutenção
 ```
 
-## 📄 Licença
+## Licença
 
 Este projeto está sob a licença MIT. Veja o arquivo [LICENSE](LICENSE) para mais detalhes.
 
-## 👨‍💻 Autor
+## Autor
 
 Desenvolvido por [atalhox](https://github.com/atalhox)
 
-**🎵 Aproveite seu forró! 💃🕺**
+**Aproveite seu forró!**
