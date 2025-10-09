@@ -13,6 +13,7 @@
     "services:down": "docker compose -f src/lib/compose.yaml down",
     "migrations:create": "node-pg-migrate -m src/lib/migrations create",
     "migrations:up": "node-pg-migrate -m src/lib/migrations --envPath .env.development up",
+    "migrations:down": "node-pg-migrate -m src/lib/migrations --envPath .env.development down",
     "lint:prettier:check": "prettier --check .",
     "lint:prettier:fix": "prettier --write .",
     "lint:eslint:check": "next lint --dir .",
