@@ -100,7 +100,7 @@ export default function HomePage() {
               if (!loading) e.target.style.backgroundColor = '#e74c3c';
             }}
           >
-            {loading ? '🔄 Gerando...' : '💃 Gerar Sequência de Forró'}
+            {loading ? 'Gerando...' : 'Gerar Sequência de Forró'}
           </button>
         </div>
 
@@ -130,7 +130,7 @@ export default function HomePage() {
             }}
           >
             <p style={{ margin: '0', fontWeight: 'bold', color: '#2d5a2d' }}>
-              ✅ {infoSequencia.mensagem}
+              [SUCCESS] {infoSequencia.mensagem}
             </p>
             <p style={{ margin: '5px 0 0 0', fontSize: '14px', color: '#4a7c4a' }}>
               Total de passos disponíveis: {infoSequencia.total}
@@ -186,7 +186,7 @@ export default function HomePage() {
                         fontWeight: 'bold',
                       }}
                     >
-                      {passo.perna_inicio === 'direita' ? '🦵 Direita' : '🦵 Esquerda'}
+                      {passo.perna_inicio === 'direita' ? 'Direita' : 'Esquerda'}
                     </span>
                   </div>
                 </div>
