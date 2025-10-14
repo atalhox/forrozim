@@ -69,7 +69,12 @@ export default function HomePage() {
             value={tamanho}
             min={1}
             max={50}
-            onChange={(e) => setTamanho(parseInt(e.target.value) || 10)}
+            onChange={({ target: { value } }) => {
+              setTamanho(value === '' ? '' : parseInt(value, 10));
+            }}
+            onBlur={() => {
+              if (tamanho === '' || isNaN(tamanho)) setTamanho(10);
+            }}
             style={{
               padding: '8px 12px',
               border: '2px solid #ddd',
