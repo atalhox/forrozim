@@ -1,0 +1,35 @@
+:root {
+  --laranja: #ff6b3d;
+  --laranja-claro: #ff9a78;
+  --rosa: #ffb8cc;
+  --rosa-claro: #ffd9e4;
+  --amarelo: #ffc933;
+  --marinho: #1b1f5e;
+  --branco: #ffffff;
+
+  --letra-titulo: 'Shrikhand', 'Cooper Black', serif;
+  --letra-texto: 'DM Sans Variable', system-ui, sans-serif;
+  --margem: max(24px, calc((100vw - 640px) / 2));
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--branco);
+  color: var(--marinho);
+  font: 1rem/1.5 var(--letra-texto);
+}
+
+button {
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid var(--marinho);
+  outline-offset: 3px;
+}
