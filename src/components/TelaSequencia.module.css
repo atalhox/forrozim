@@ -176,6 +176,7 @@
   background: var(--rosa-claro);
 }
 
+.enviar,
 .desfazer {
   min-height: 44px;
   padding: 0 4px;
@@ -184,6 +185,11 @@
   font-weight: 700;
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+
+.enviar {
+  margin-top: 8px;
+  padding: 0;
 }
 
 .falha {

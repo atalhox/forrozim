@@ -49,6 +49,7 @@ O número de pisadas de cada passo define a perna que começa o seguinte: ímpar
 - Geração de sequências aleatórias de passos de forró
 - Encaixe entre os passos pela perna de início e pelo número de pisadas
 - Troca de um único passo, sem mexer no restante
+- Modo Praticar: tela cheia, contagem, avanço automático no ritmo escolhido e voz
 - Link que abre a mesma sequência em outro aparelho
 - Visualização clara dos passos com indicação da perna de início
 - Configuração personalizada do tamanho da sequência
