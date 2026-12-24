@@ -1,11 +1,20 @@
 import { useState } from 'react';
+import PlayerSequencia from '../components/PlayerSequencia.jsx';
+import { slugDoPasso } from '../lib/slug.js';
+import { listarVideos } from '../lib/videos.js';
 
-export default function HomePage() {
+export function getStaticProps() {
+  return { props: { videos: listarVideos() } };
+}
+
+export default function HomePage({ videos = [] }) {
   const [sequencia, setSequencia] = useState([]);
   const [erro, setErro] = useState('');
   const [loading, setLoading] = useState(false);
   const [tamanho, setTamanho] = useState(2);
   const [infoSequencia, setInfoSequencia] = useState(null);
+  const [geracao, setGeracao] = useState(0);
+  const temVideo = sequencia.some((passo) => videos.includes(slugDoPasso(passo.nome)));
 
   async function gerarSequencia() {
     setLoading(true);
@@ -15,6 +24,7 @@ export default function HomePage() {
       if (!res.ok) throw new Error('Falha na requisição');
       const data = await res.json();
       setSequencia(data.dados || []);
+      setGeracao((atual) => atual + 1);
       setInfoSequencia({
         total: data.total,
         sequencia_tamanho: data.sequencia_tamanho,
@@ -155,6 +165,7 @@ export default function HomePage() {
             <h3 style={{ textAlign: 'center', color: '#333', marginBottom: '20px' }}>
               Sua sequência de passos:
             </h3>
+            {temVideo && <PlayerSequencia key={geracao} sequencia={sequencia} videos={videos} />}
             <div style={{ display: 'grid', gap: '10px' }}>
               {sequencia.map((passo, index) => (
                 <div

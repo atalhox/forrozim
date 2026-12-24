@@ -145,6 +145,10 @@ O projeto inclui migrações automáticas que:
    - Clique em "Gerar Sequência de Forró"
    - Aproveite sua sequência personalizada!
 
+## Vídeos dos passos
+
+Coloque um `.mp4` por passo em `public/videos` e o app toca os clipes na ordem da sequência gerada. Os nomes dos arquivos e as dicas de gravação estão em [public/videos/LEIA-ME.md](public/videos/LEIA-ME.md).
+
 ## API
 
 ### Endpoint: `/api/v1/passos`
