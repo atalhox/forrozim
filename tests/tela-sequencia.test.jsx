@@ -115,6 +115,18 @@ describe('TelaSequencia', () => {
     expect(await screen.findByRole('list')).toBeInTheDocument();
   });
 
+  it('abre a prática e devolve o foco ao sair', async () => {
+    window.scrollTo = jest.fn();
+    window.history.replaceState(null, '', '/?s=1-4');
+    await abrir();
+    clicar('Praticar');
+    expect(screen.getByRole('button', { name: 'Pausar' })).toHaveFocus();
+    clicar('Pausar');
+    clicar('Sair');
+    expect(linhas()).toHaveLength(2);
+    expect(screen.getByRole('button', { name: 'Praticar' })).toHaveFocus();
+  });
+
   it('mostra o player só quando há vídeo', async () => {
     window.history.replaceState(null, '', '/?s=1-4');
     await abrir({ videos: ['chicote'] });

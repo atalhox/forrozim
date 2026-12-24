@@ -1,6 +1,9 @@
-import { Fragment, useCallback, useEffect, useState } from 'react';
+import { flushSync } from 'react-dom';
+import { Fragment, useCallback, useEffect, useRef, useState } from 'react';
 import PlayerSequencia from './PlayerSequencia.jsx';
+import Praticar from './Praticar.jsx';
 import estilos from './TelaSequencia.module.css';
+import { guardarPreferencia, lerPreferencia } from '../lib/preferencias.js';
 import { slugDoPasso } from '../lib/slug.js';
 import {
   TAMANHO_MAXIMO,
@@ -12,25 +15,13 @@ import {
   trocarPasso,
 } from '../lib/sequencia.js';
 
-const CHAVE_TAMANHO = 'forrozim:tamanho';
 const TAMANHO_INICIAL = 6;
 
 function lerTamanho() {
-  try {
-    const salvo = Number(window.localStorage.getItem(CHAVE_TAMANHO));
-    const valido = Number.isInteger(salvo) && salvo >= TAMANHO_MINIMO && salvo <= TAMANHO_MAXIMO;
-    return valido ? salvo : TAMANHO_INICIAL;
-  } catch {
-    return TAMANHO_INICIAL;
-  }
-}
-
-function guardarTamanho(tamanho) {
-  try {
-    window.localStorage.setItem(CHAVE_TAMANHO, String(tamanho));
-  } catch {
-    // Sem armazenamento (ex.: navegação privada), o app só não lembra a quantidade
-  }
+  const tamanho = lerPreferencia('tamanho', TAMANHO_INICIAL);
+  const valido =
+    Number.isInteger(tamanho) && tamanho >= TAMANHO_MINIMO && tamanho <= TAMANHO_MAXIMO;
+  return valido ? tamanho : TAMANHO_INICIAL;
 }
 
 // O endereço acompanha a sequência: recarregar ou enviar o link traz a mesma
@@ -55,6 +46,8 @@ export default function TelaSequencia({ videos = [] }) {
   const [sequencia, setSequencia] = useState([]);
   const [situacao, setSituacao] = useState('carregando');
   const [aviso, setAviso] = useState(null);
+  const [praticando, setPraticando] = useState(false);
+  const praticarRef = useRef(null);
 
   const mostrar = useCallback((nova) => {
     setSequencia(nova);
@@ -93,7 +86,7 @@ export default function TelaSequencia({ videos = [] }) {
     const tamanho = sequencia.length + diferenca;
     if (situacao !== 'pronta' || tamanho < TAMANHO_MINIMO || tamanho > TAMANHO_MAXIMO) return;
     const nova = ajustarTamanho(sequencia, passos, tamanho);
-    guardarTamanho(nova.length);
+    guardarPreferencia('tamanho', nova.length);
     setAviso(null);
     mostrar(nova);
   }
@@ -111,6 +104,22 @@ export default function TelaSequencia({ videos = [] }) {
   function montarOutra() {
     setAviso({ texto: 'Sequência nova.', anterior: sequencia });
     mostrar(gerarSequencia(passos, sequencia.length));
+  }
+
+  function praticar() {
+    setAviso(null);
+    setPraticando(true);
+    window.scrollTo(0, 0);
+  }
+
+  function praticarOutra() {
+    mostrar(gerarSequencia(passos, sequencia.length));
+  }
+
+  function sairDaPratica() {
+    // Desenha a lista antes de devolver o foco ao botão que abriu a prática
+    flushSync(() => setPraticando(false));
+    praticarRef.current?.focus();
   }
 
   function desfazer() {
@@ -140,6 +149,18 @@ export default function TelaSequencia({ videos = [] }) {
   const tamanho = sequencia.length;
   const temRepetido = new Set(sequencia.map((passo) => passo.id)).size < tamanho;
   const temVideo = sequencia.some((passo) => videos.includes(slugDoPasso(passo.nome)));
+
+  if (praticando) {
+    return (
+      <Praticar
+        key={sequenciaParaTexto(sequencia)}
+        sequencia={sequencia}
+        videos={videos}
+        onSair={sairDaPratica}
+        onMontarOutra={praticarOutra}
+      />
+    );
+  }
 
   return (
     <div className={estilos.tela}>
@@ -221,6 +242,9 @@ export default function TelaSequencia({ videos = [] }) {
                 </li>
               ))}
             </ol>
+            <button className={estilos.enviar} onClick={enviar}>
+              Enviar por link
+            </button>
           </>
         )}
       </main>
@@ -236,11 +260,11 @@ export default function TelaSequencia({ videos = [] }) {
             )}
           </div>
           <div className={estilos.acoes}>
-            <button className={estilos.secundario} onClick={enviar}>
-              Enviar por link
-            </button>
-            <button className={estilos.principal} onClick={montarOutra}>
+            <button className={estilos.secundario} onClick={montarOutra}>
               Montar outra
+            </button>
+            <button ref={praticarRef} className={estilos.principal} onClick={praticar}>
+              Praticar
             </button>
           </div>
         </footer>
