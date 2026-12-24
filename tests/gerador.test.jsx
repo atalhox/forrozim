@@ -418,7 +418,9 @@ describe('Gerador de Sequências de Forró', () => {
     // Tenta definir um valor inválido (que resultará em NaN após parseInt)
     fireEvent.change(input, { target: { value: '' } });
 
-    // O valor deve ser 10 (fallback padrão do componente devido ao || 10)
+    // O campo fica vazio durante a edição e volta para 10 ao perder o foco
+    expect(input.value).toBe('');
+    fireEvent.blur(input);
     expect(input.value).toBe('10');
   });
 
@@ -429,7 +431,9 @@ describe('Gerador de Sequências de Forró', () => {
     // Tenta definir um valor não numérico
     fireEvent.change(input, { target: { value: 'abc' } });
 
-    // O valor deve ser 10 (fallback padrão)
+    // O campo fica vazio durante a edição e volta para 10 ao perder o foco
+    expect(input.value).toBe('');
+    fireEvent.blur(input);
     expect(input.value).toBe('10');
   });
 });

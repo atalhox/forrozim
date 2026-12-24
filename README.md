@@ -138,7 +138,7 @@ O projeto inclui migrações automáticas que:
    ```
 
 2. **Acesse a aplicação**
-   Abra seu navegador e acesse: `http://localhost:3000/gerador`
+   Abra seu navegador e acesse: `http://localhost:3000`
 
 3. **Gere sua sequência**
    - Ajuste o tamanho da sequência (1-50 passos)
@@ -207,10 +207,10 @@ forrozim/
 │   │       └── 1759969610116_populate-passos-forro.js
 │   └── pages/
 │       ├── api/
-│       │   ├── teste.js          # Endpoint de teste
 │       │   └── v1/
 │       │       └── passos/
 │       │           └── index.js  # API principal dos passos
+│       ├── index.jsx             # Página inicial (mostra o gerador)
 │       └── gerador.jsx           # Página principal do gerador
 ├── coverage/                     # Relatórios de cobertura de testes
 ├── package.json                  # Dependências e scripts
