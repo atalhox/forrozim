@@ -9,11 +9,14 @@ WORKDIR /app
 # Copiar arquivos de dependências
 COPY package*.json ./
 
-# Instalar dependências de produção
-RUN npm ci --only=production && npm cache clean --force
+# Instalar todas as dependências (o build usa os presets do Babel)
+RUN npm ci
 
 # Copiar código fonte
 COPY . .
+
+# Gerar o build e remover as dependências de desenvolvimento
+RUN npm run build && npm prune --omit=dev && npm cache clean --force
 
 # Criar usuário não-root para segurança
 RUN addgroup --system --gid 1001 nodejs

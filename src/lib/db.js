@@ -1,4 +1,13 @@
-import { Client } from 'pg';
+import pg from 'pg';
+
+const { Client } = pg;
+const HOSTS_LOCAIS = ['localhost', '127.0.0.1', '[::1]', '::1'];
+
+// O Postgres local (Docker) não oferece SSL; bancos remotos continuam exigindo.
+function getSslConfig(host) {
+  if (HOSTS_LOCAIS.includes(host)) return false;
+  return { rejectUnauthorized: false, require: true };
+}
 
 async function query(queryObject) {
   let client;
@@ -11,7 +20,7 @@ async function query(queryObject) {
     console.error(error);
     throw error;
   } finally {
-    await client.end();
+    await client?.end();
   }
 }
 
@@ -20,10 +29,7 @@ async function getNewClient() {
     process.env.DATABASE_URL
       ? {
           connectionString: process.env.DATABASE_URL,
-          ssl: {
-            rejectUnauthorized: false,
-            require: true,
-          },
+          ssl: getSslConfig(new URL(process.env.DATABASE_URL).hostname),
         }
       : {
           host: process.env.POSTGRES_HOST,
@@ -32,12 +38,7 @@ async function getNewClient() {
           database: process.env.POSTGRES_DB,
           password: process.env.POSTGRES_PASSWORD,
           ssl:
-            process.env.NODE_ENV === 'production'
-              ? {
-                  rejectUnauthorized: false,
-                  require: true,
-                }
-              : false,
+            process.env.NODE_ENV === 'production' ? getSslConfig(process.env.POSTGRES_HOST) : false,
         },
   );
 
