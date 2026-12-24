@@ -42,7 +42,7 @@ O sistema gera sequências inteligentes de passos, garantindo uma alternância n
 - **Sequência Inteligente**: Algoritmo que alterna automaticamente entre passos de perna direita e esquerda
 - **Base de Dados Rica**: Mais de 30 passos diferentes de forró categorizados por perna de início
 - **Interface Intuitiva**: Interface limpa e responsiva para fácil uso
-- **Configurável**: Possibilidade de ajustar o tamanho da sequência (2-50 passos)
+- **Configurável**: Possibilidade de ajustar o tamanho da sequência (1-50 passos)
 
 ## Funcionalidades
 
@@ -145,6 +145,10 @@ O projeto inclui migrações automáticas que:
    - Clique em "Gerar Sequência de Forró"
    - Aproveite sua sequência personalizada!
 
+## Vídeos dos passos
+
+Coloque um `.mp4` por passo em `public/videos` e o app toca os clipes na ordem da sequência gerada. Os nomes dos arquivos e as dicas de gravação estão em [public/videos/LEIA-ME.md](public/videos/LEIA-ME.md).
+
 ## API
 
 ### Endpoint: `/api/v1/passos`
@@ -153,7 +157,7 @@ O projeto inclui migrações automáticas que:
 
 **Parâmetros:**
 
-- `tamanho` (opcional): Número de passos na sequência (2-50, padrão: 2)
+- `tamanho` (opcional): Número de passos na sequência (1-50, padrão: 10)
 - `tipo` (opcional): Tipo de resposta (`sequencia` ou `todos`, padrão: `sequencia`)
 
 **Exemplos:**
@@ -165,6 +169,8 @@ GET /api/v1/passos?tamanho=15&tipo=sequencia
 # Listar todos os passos disponíveis
 GET /api/v1/passos?tipo=todos
 ```
+
+Valores inválidos de `tamanho` ou `tipo` retornam erro `400`.
 
 **Resposta de Sucesso:**
 

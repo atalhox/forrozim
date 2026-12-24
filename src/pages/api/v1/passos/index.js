@@ -1,5 +1,7 @@
 import database from '@/lib/db.js';
 
+const TIPOS_VALIDOS = ['sequencia', 'todos'];
+
 function gerarSequenciaInteligente(passos, tamanho = 10) {
   if (!passos || !Array.isArray(passos) || passos.length === 0) {
     return [];
@@ -41,9 +43,14 @@ export default async function handler(req, res) {
 
   try {
     const { tamanho = '10', tipo = 'sequencia' } = req.query;
-    const tamanhoSequencia = parseInt(tamanho, 10);
 
-    if (tamanhoSequencia < 1 || tamanhoSequencia > 50) {
+    if (!TIPOS_VALIDOS.includes(tipo)) {
+      return res.status(400).json({ erro: 'Tipo deve ser "sequencia" ou "todos"' });
+    }
+
+    const tamanhoSequencia = /^\d+$/.test(tamanho) ? Number(tamanho) : NaN;
+
+    if (Number.isNaN(tamanhoSequencia) || tamanhoSequencia < 1 || tamanhoSequencia > 50) {
       return res.status(400).json({
         erro: 'Tamanho deve estar entre 1 e 50',
       });
