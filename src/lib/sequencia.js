@@ -23,7 +23,8 @@ function escolherProximo(opcoes, sequencia) {
     if (usados.size === ids.size) usados.clear();
   }
 
-  const anterior = sequencia.at(-1)?.id;
+  // O último passo dado com esta perna: evita Manivela, Chicote, Manivela
+  const anterior = sequencia.findLast((passo) => ids.has(passo.id))?.id;
   const ineditos = opcoes.filter((passo) => !usados.has(passo.id) && passo.id !== anterior);
   const diferentes = opcoes.filter((passo) => passo.id !== anterior);
 

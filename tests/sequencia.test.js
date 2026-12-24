@@ -57,6 +57,13 @@ describe('sequência', () => {
     }
   });
 
+  it('não volta ao mesmo passo na vez seguinte da mesma perna', () => {
+    for (let n = 0; n < REPETICOES; n++) {
+      const direitas = gerarSequencia(passos, 50).filter((p) => p.perna_inicio === 'direita');
+      direitas.slice(1).forEach((passo, i) => expect(passo.id).not.toBe(direitas[i].id));
+    }
+  });
+
   it('muda o tamanho sem mexer nos passos que ficam', () => {
     const base = gerarSequencia(passos, 6);
     expect(ajustarTamanho(base, passos, 4)).toEqual(base.slice(0, 4));
