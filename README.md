@@ -1,6 +1,6 @@
 # ForroZim - Gerador de Sequências de Passos de Forró
 
-Um gerador inteligente de sequências de passos de forró desenvolvido com Next.js, React e PostgreSQL.
+Um gerador de sequências de passos de forró desenvolvido com Next.js, React e PostgreSQL.
 
 O projeto permite criar sequências aleatórias de passos de forró, alternando entre perna direita e esquerda para dar idéias de variações.
 
@@ -35,22 +35,24 @@ O projeto permite criar sequências aleatórias de passos de forró, alternando 
 
 O ForroZim é uma aplicação web que ajuda dançarinos de forró a praticar e aprender novos passos.
 
-O sistema gera sequências inteligentes de passos, garantindo uma alternância natural entre perna direita e esquerda, proporcionando uma experiência de dança mais fluida e realista.
+O número de pisadas de cada passo define a perna que começa o seguinte: ímpar troca de perna, par mantém. Assim, cada passo encaixa no próximo.
 
 ### Características Principais
 
-- **Sequência Inteligente**: Algoritmo que alterna automaticamente entre passos de perna direita e esquerda
-- **Base de Dados Rica**: Mais de 30 passos diferentes de forró categorizados por perna de início
+- **Passos que encaixam**: Cada passo começa com a perna que o anterior deixou livre
+- **Base de Dados Rica**: 11 passos de forró, categorizados por perna de início
 - **Interface Intuitiva**: Interface limpa e responsiva para fácil uso
 - **Configurável**: Possibilidade de ajustar o tamanho da sequência (1-50 passos)
 
 ## Funcionalidades
 
 - Geração de sequências aleatórias de passos de forró
-- Alternância inteligente entre perna direita e esquerda
+- Encaixe entre os passos pela perna de início e pelo número de pisadas
+- Troca de um único passo, sem mexer no restante
+- Link que abre a mesma sequência em outro aparelho
 - Visualização clara dos passos com indicação da perna de início
 - Configuração personalizada do tamanho da sequência
-- Sistema de repetição que evita passos duplicados na mesma sequência
+- Um passo só se repete depois que os outros da mesma perna já saíram
 - Interface responsiva e moderna
 
 ## Tecnologias Utilizadas
@@ -127,7 +129,7 @@ O projeto utiliza PostgreSQL com Docker. O banco de dados será configurado auto
 O projeto inclui migrações automáticas que:
 
 - Criam a tabela `passos` com os campos necessários
-- Populam o banco com mais de 30 passos de forró diferentes
+- Populam o banco com os 11 passos de forró
 
 ## Como Usar
 
@@ -142,7 +144,7 @@ O projeto inclui migrações automáticas que:
 
 3. **Gere sua sequência**
    - Ajuste o tamanho da sequência (1-50 passos)
-   - Clique em "Gerar Sequência de Forró"
+   - Toque num passo para trocar só ele, ou em "Montar outra" para refazer tudo
    - Aproveite sua sequência personalizada!
 
 ## Vídeos dos passos
@@ -176,7 +178,7 @@ Valores inválidos de `tamanho` ou `tipo` retornam erro `400`.
 
 ```json
 {
-  "mensagem": "Sequência inteligente de 15 passos gerada com sucesso!",
+  "mensagem": "Sequência de 15 passos gerada com sucesso!",
   "total": 30,
   "sequencia_tamanho": 15,
   "tipo_resposta": "sequencia",
@@ -216,8 +218,7 @@ forrozim/
 │       │   └── v1/
 │       │       └── passos/
 │       │           └── index.js  # API principal dos passos
-│       ├── index.jsx             # Página inicial (mostra o gerador)
-│       └── gerador.jsx           # Página principal do gerador
+│       └── index.jsx             # Página inicial (tela Sequência)
 ├── coverage/                     # Relatórios de cobertura de testes
 ├── package.json                  # Dependências e scripts
 ├── next.config.mjs              # Configuração do Next.js

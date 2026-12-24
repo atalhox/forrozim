@@ -7,10 +7,10 @@ const VELOCIDADES = [0.5, 0.75, 1];
 const estiloBotao = {
   minHeight: '44px',
   padding: '8px 16px',
-  border: '1px solid #ccc',
-  borderRadius: '8px',
+  border: '2px solid #1b1f5e',
+  borderRadius: '22px',
   backgroundColor: 'white',
-  color: '#333',
+  color: '#1b1f5e',
   fontSize: '16px',
   cursor: 'pointer',
 };
@@ -117,7 +117,7 @@ export default function PlayerSequencia({ sequencia, videos }) {
         )}
       </div>
 
-      <p style={{ textAlign: 'center', color: '#333', margin: '12px 0' }}>
+      <p style={{ textAlign: 'center', color: '#1b1f5e', margin: '12px 0' }}>
         <strong>{passo.nome}</strong> ({indice + 1} de {sequencia.length})
       </p>
 
@@ -130,7 +130,7 @@ export default function PlayerSequencia({ sequencia, videos }) {
           Anterior
         </button>
         <button
-          style={{ ...estiloBotao, backgroundColor: '#c0392b', color: 'white', border: 'none' }}
+          style={{ ...estiloBotao, backgroundColor: '#1b1f5e', color: 'white', border: 'none' }}
           onClick={alternarReproducao}
         >
           {tocando ? 'Pausar' : 'Tocar sequência'}
@@ -142,7 +142,7 @@ export default function PlayerSequencia({ sequencia, videos }) {
         >
           Próximo
         </button>
-        <label style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#333' }}>
+        <label style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#1b1f5e' }}>
           Velocidade
           <select
             value={velocidade}

@@ -1,40 +1,7 @@
 import database from '@/lib/db.js';
+import { gerarSequencia } from '@/lib/sequencia.js';
 
 const TIPOS_VALIDOS = ['sequencia', 'todos'];
-
-function gerarSequenciaInteligente(passos, tamanho = 10) {
-  if (!passos || !Array.isArray(passos) || passos.length === 0) {
-    return [];
-  }
-
-  const passosDireita = passos.filter((p) => p.perna_inicio === 'direita');
-  const passosEsquerda = passos.filter((p) => p.perna_inicio === 'esquerda');
-
-  const sequencia = [];
-  const usados = new Set();
-
-  const escolherPassoAleatorio = (listaPassos) => {
-    const naoUsados = listaPassos.filter((p) => !usados.has(p.id));
-    if (naoUsados.length === 0) {
-      usados.clear();
-      return listaPassos[Math.floor(Math.random() * listaPassos.length)];
-    }
-    return naoUsados[Math.floor(Math.random() * naoUsados.length)];
-  };
-
-  for (let i = 0; i < tamanho; i++) {
-    const usarPernaDireita = i % 2 === 0;
-    const listaDisponivel = usarPernaDireita ? passosDireita : passosEsquerda;
-
-    if (listaDisponivel.length > 0) {
-      const passoEscolhido = escolherPassoAleatorio(listaDisponivel);
-      sequencia.push(passoEscolhido);
-      usados.add(passoEscolhido.id);
-    }
-  }
-
-  return sequencia;
-}
 
 export default async function handler(req, res) {
   if (req.method !== 'GET') {
@@ -67,7 +34,7 @@ export default async function handler(req, res) {
     let totalPisadas = 0;
 
     if (tipo === 'sequencia') {
-      dados = gerarSequenciaInteligente(resultado.rows, tamanhoSequencia);
+      dados = gerarSequencia(resultado.rows, tamanhoSequencia);
       totalPisadas = dados.reduce((total, passo) => total + (passo.total_pisadas || 0), 0);
     } else {
       dados = resultado.rows || [];
@@ -77,7 +44,7 @@ export default async function handler(req, res) {
     return res.status(200).json({
       mensagem:
         tipo === 'sequencia'
-          ? `Sequência inteligente de ${dados.length} passos gerada com sucesso!`
+          ? `Sequência de ${dados.length} passos gerada com sucesso!`
           : 'Consulta realizada com sucesso!',
       total: resultado.rowCount,
       sequencia_tamanho: dados.length,

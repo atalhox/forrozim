@@ -9,6 +9,7 @@ export default {
   extensionsToTreatAsEsm: ['.jsx'],
   setupFilesAfterEnv: ['<rootDir>/jest.setup.js'],
   moduleNameMapper: {
+    '\\.module\\.css$': '<rootDir>/tests/estilos.js',
     '^@/(.*)$': '<rootDir>/src/$1',
   },
 };
