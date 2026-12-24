@@ -6,7 +6,6 @@ import reactHooks from 'eslint-plugin-react-hooks';
 
 export default defineConfig([
   {
-    files: ['**/*.{js,mjs,cjs,jsx}'],
     ignores: [
       '.next/**',
       'node_modules/**',
@@ -16,6 +15,9 @@ export default defineConfig([
       '*.config.js',
       '*.config.mjs',
     ],
+  },
+  {
+    files: ['**/*.{js,mjs,cjs,jsx}'],
     plugins: {
       js,
       react,
@@ -46,6 +48,7 @@ export default defineConfig([
         },
       ],
       'no-undef': 'off',
+      'react/jsx-uses-vars': 'error',
       'react/react-in-jsx-scope': 'off',
       'react/prop-types': 'off',
       'react-hooks/rules-of-hooks': 'error',

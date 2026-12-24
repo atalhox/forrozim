@@ -1,8 +1,7 @@
 {
   "name": "forrozim",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "Gerador de sequências de passos de forró",
   "type": "module",
   "scripts": {
     "dev": "npm run services:up && node --env-file=.env.development src/lib/wait-for-db.js && npm run migrations:up && next dev",
@@ -32,15 +31,15 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/atalhox/course-javascript.git"
+    "url": "git+https://github.com/atalhox/forrozim.git"
   },
   "keywords": [],
   "author": "",
-  "license": "ISC",
+  "license": "MIT",
   "bugs": {
-    "url": "https://github.com/atalhox/course-javascript/issues"
+    "url": "https://github.com/atalhox/forrozim/issues"
   },
-  "homepage": "https://github.com/atalhox/course-javascript#readme",
+  "homepage": "https://github.com/atalhox/forrozim#readme",
   "devDependencies": {
     "@babel/core": "^7.28.4",
     "@babel/preset-env": "^7.28.3",
@@ -79,5 +78,8 @@
     "pg": "8.12.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0"
+  },
+  "overrides": {
+    "postcss": "^8.5.23"
   }
 }
